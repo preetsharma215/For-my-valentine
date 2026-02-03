@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Valentine 💕</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(to bottom, #ffe6f0, #fff);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      padding: 30px;
+    }
+
+    .active {
+      display: block;
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    p {
+      font-size: 18px;
+      color: #444;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    img {
+      width: 200px;
+      margin: 20px 0;
+    }
+
+    .no-btn {
+      background: #ccc;
+      color: #000;
+      position: absolute;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: 0;
+      animation: float 4s linear infinite;
+      font-size: 20px;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-600px); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="screen active" id="screen0">
+  <h1>Hey bby 👉🏻👈🏻</h1>
+  <p>I made this just for you 💖</p>
+  <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+  <br>
+  <button onclick="next(1)">Next 💕</button>
+</div>
+
+<!-- ROSE DAY -->
+<div class="screen" id="screen1">
+  <h1>🌹 Happy Rose Day 🌹</h1>
+  <p> phool mere pyaare se phool ke liye🌹❤️</p>
+  <img src="https://media.giphy.com/media/l4FGuhL4U2WyjdkaY/giphy.gif">
+  <br>
+  <button onclick="next(2)">Next 🧸</button>
+</div>
+
+<!-- TEDDY DAY -->
+<div class="screen" id="screen2">
+  <h1>🧸 Happy Teddy Day 🧸</h1>
+  <p> Mai hu to tumhara teddy 🤭🤍</p>
+  <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+  <br>
+  <button onclick="next(3)">Next 🍫</button>
+</div>
+
+<!-- CHOCOLATE DAY -->
+<div class="screen" id="screen3">
+  <h1>🍫 Happy Chocolate Day 🍫</h1>
+  <p>Tum meri favourite chocolate se bhi zyada favorite ho 😋❤️</p>
+  <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">  <br>
+  <button onclick="next(4)">Next 🤞</button>
+</div>
+
+<!-- PROMISE DAY -->
+<div class="screen" id="screen4">
+  <h1>🤞 Happy Promise Day 🤞</h1>
+  <p> mummy ksm Sarr dard bnn jaunga prr dil ka dard nhi 🫶</p>
+  <img src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif">
+  <br>
+  <button onclick="next(5)">Next ❤️</button>
+</div>
+
+<!-- VALENTINE -->
+<div class="screen" id="screen5">
+  <h1>Will you be my Valentine? 💘</h1>
+  <img src="https://media.giphy.com/media/9Y5BbDSkSTiY8/giphy.gif">
+
+  <br>
+  <button onclick="yesClicked()">YES 😍</button>
+  <button class="no-btn" id="noBtn" onclick="noClicked()">NO 🙄</button>
+</div>
+
+<script>
+  function next(n) {
+    document.querySelector('.active').classList.remove('active');
+    document.getElementById('screen' + n).classList.add('active');
+  }
+
+  function noClicked() {
+    const no = document.getElementById("noBtn");
+    no.style.left = Math.random() * 80 + "vw";
+    no.style.top = Math.random() * 80 + "vh";
+    no.style.transform = "scale(0.8)";
+    createHeart();
+  }
+
+  function yesClicked() {
+    document.body.innerHTML = `
+      <h1>YAYYYYYY 😭💖</h1>
+      <p>Happy Valentine’s Day my love ❤️</p>
+      <img src="https://media.giphy.com/media/3oriO6qJiXajN0TyDu/giphy.gif">
+      <br><br>
+      <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+    `;
+    setInterval(createHeart, 200);
+  }
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 30 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+  }
+</script>
+
+</body>
+</html>
